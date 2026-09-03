@@ -1,0 +1,186 @@
+/* =========================================================
+   Language Switcher Styles
+   ========================================================= */
+
+.language-switcher-wrapper {
+  position: relative;
+  padding-bottom: 8px; /* Hitbox bridge for dropdown on hover */
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ── Trigger Button ──────────────────────────────────────── */
+.header-lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 40px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--dash-button-border);
+  background: var(--dash-button-bg);
+  color: var(--dash-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  outline: none;
+  font-family: var(--font-family);
+  user-select: none;
+}
+
+.header-lang-btn:hover,
+.header-lang-btn.lang-btn-active {
+  background: var(--dash-accent-soft);
+  border-color: rgba(255, 140, 66, 0.4);
+  color: var(--dash-accent);
+  transform: translateY(-1px);
+}
+
+.header-lang-btn:active {
+  transform: translateY(0);
+}
+
+/* Flag inside trigger */
+.lang-flag-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 15px;
+  border-radius: 2.5px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.lang-flag-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lang-code-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ── Dropdown Menu ───────────────────────────────────────── */
+.lang-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 150px;
+  background: var(--dash-tooltip-bg);
+  border: 1px solid var(--dash-tooltip-border);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 0 1px rgba(255, 255, 255, 0.06) inset;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
+  z-index: 100;
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  /* Hidden state */
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top right;
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.lang-dropdown-menu.dropdown-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* Dropdown Menu Item */
+.lang-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--dash-text-secondary);
+  font-size: 0.82rem;
+  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.lang-menu-item:hover {
+  background: var(--dash-button-hover-bg);
+  color: var(--dash-text-primary);
+}
+
+.lang-menu-item.lang-item-active {
+  background: var(--dash-accent-soft);
+  color: var(--dash-accent);
+  border-color: rgba(255, 140, 66, 0.25);
+  font-weight: 700;
+}
+
+.lang-item-flag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 15px;
+  border-radius: 2.5px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.lang-item-name {
+  flex: 1;
+  font-size: 0.8rem;
+}
+
+.lang-item-code {
+  font-size: 0.7rem;
+  color: var(--dash-text-muted);
+  font-weight: 600;
+}
+
+.lang-menu-item.lang-item-active .lang-item-code {
+  color: var(--dash-accent);
+}
+
+.lang-item-check {
+  color: var(--dash-accent);
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-left: 2px;
+}
+
+/* ── Mobile adjustments ──────────────────────────────────── */
+@media (max-width: 600px) {
+  .header-lang-btn {
+    height: 36px;
+    padding: 0 0.55rem;
+    gap: 0.35rem;
+  }
+
+  .lang-flag-wrapper {
+    width: 18px;
+    height: 13px;
+  }
+
+  .lang-code-text {
+    font-size: 0.72rem;
+  }
+}

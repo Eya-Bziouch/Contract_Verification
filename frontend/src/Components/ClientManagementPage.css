@@ -1,0 +1,632 @@
+@import '../styles/variables.css';
+
+/* ================================================================
+   Client Management Page — Layout
+   ================================================================ */
+
+.cm-main {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cm-root {
+  display: flex;
+  height: 100%;
+  gap: 0;
+  overflow: hidden;
+}
+
+/* ── Left Panel (40%) ── */
+.cm-left {
+  width: 40%;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--dash-card-border);
+  background: var(--dash-card-bg);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Right Panel (60%) ── */
+.cm-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--dash-bg);
+}
+
+/* ================================================================
+   Type Selector (Radio buttons)
+   ================================================================ */
+
+.cm-type-selector {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 1rem 0.75rem;
+  border-bottom: 1px solid var(--dash-card-border);
+  flex-shrink: 0;
+}
+
+.cm-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--dash-card-border);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--dash-text-secondary);
+  transition: all 0.18s;
+  background: var(--dash-button-bg);
+  user-select: none;
+}
+.cm-radio-label:hover { border-color: var(--dash-accent); color: var(--dash-text-primary); }
+.cm-radio-label.active {
+  border-color: var(--dash-accent);
+  background: var(--dash-accent-soft);
+  color: var(--dash-accent);
+}
+.cm-radio-label input[type="radio"] { display: none; }
+
+/* ================================================================
+   Search Bar
+   ================================================================ */
+
+.cm-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--dash-card-border);
+  flex-shrink: 0;
+}
+
+.cm-filter-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1.5px solid var(--dash-button-border);
+  background: var(--dash-button-bg);
+  color: var(--dash-text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.cm-filter-toggle:hover,
+.cm-filter-toggle.active {
+  border-color: var(--dash-accent);
+  color: var(--dash-accent);
+  background: var(--dash-accent-soft);
+}
+
+.cm-search-input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--dash-kpi-bg);
+  border: 1.5px solid var(--dash-card-border);
+  border-radius: 8px;
+  padding: 0 0.75rem;
+  height: 36px;
+  color: var(--dash-text-muted);
+  transition: border-color 0.15s;
+}
+.cm-search-input-wrap:focus-within {
+  border-color: var(--dash-accent);
+  color: var(--dash-accent);
+}
+
+.cm-search-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-family: var(--font-family);
+  font-size: 0.825rem;
+  color: var(--dash-text-primary);
+}
+.cm-search-input::placeholder { color: var(--dash-text-muted); }
+
+/* ================================================================
+   Filters Panel
+   ================================================================ */
+
+.cm-filters-panel {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--dash-card-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--dash-kpi-bg);
+  flex-shrink: 0;
+  animation: slide-down 0.18s ease both;
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.cm-filter-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cm-filter-input {
+  flex: 1;
+  padding: 0.45rem 0.7rem;
+  border-radius: 7px;
+  border: 1.5px solid var(--dash-card-border);
+  background: var(--dash-card-bg);
+  font-family: var(--font-family);
+  font-size: 0.8rem;
+  color: var(--dash-text-primary);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.cm-filter-input:focus { border-color: var(--dash-accent); }
+.cm-filter-input::placeholder { color: var(--dash-text-muted); }
+
+.cm-filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* ================================================================
+   Client List
+   ================================================================ */
+
+.cm-clients-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cm-list-loading,
+.cm-list-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem 1rem;
+  color: var(--dash-text-muted);
+  font-size: 0.85rem;
+}
+
+/* ── Client Card ── */
+.client-card {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--dash-card-border);
+  background: var(--dash-kpi-bg);
+  cursor: pointer;
+  transition: all 0.15s;
+  outline: none;
+}
+.client-card:hover { border-color: var(--dash-card-hover-border); background: var(--dash-accent-soft); }
+.client-card--selected {
+  border-color: var(--dash-accent);
+  background: var(--dash-accent-soft);
+  box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.18);
+}
+
+.cc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.cc-top-right {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cc-edit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--dash-card-border);
+  background: var(--dash-button-bg);
+  color: var(--dash-text-muted);
+  cursor: pointer;
+  opacity: 0.65;
+  transition: all 0.15s ease;
+}
+
+.client-card:hover .cc-edit-btn {
+  opacity: 1;
+}
+
+.cc-edit-btn:hover {
+  border-color: var(--dash-accent);
+  color: var(--dash-accent);
+  background: var(--dash-accent-soft);
+  transform: scale(1.08);
+}
+
+.cc-id {
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  color: var(--dash-accent);
+  font-weight: 700;
+}
+
+.cc-type-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+.badge-pub { background: rgba(37, 99, 235, 0.14); color: #60a5fa; }
+.badge-ent { background: rgba(139, 92, 246, 0.14); color: #a78bfa; }
+
+.cc-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--dash-text-primary);
+  margin-bottom: 0.15rem;
+}
+
+.cc-email {
+  font-size: 0.75rem;
+  color: var(--dash-text-muted);
+}
+
+/* ── Footer add button ── */
+.cm-left-footer {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--dash-card-border);
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+/* ================================================================
+   Buttons
+   ================================================================ */
+
+.cm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  border: none;
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.cm-btn--sm { padding: 0.4rem 0.85rem; font-size: 0.78rem; }
+.cm-btn--add { gap: 0.5rem; }
+
+.cm-btn--primary {
+  background: linear-gradient(135deg, var(--dash-accent), var(--dash-accent-hover));
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(255, 140, 66, 0.3);
+}
+.cm-btn--primary:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(255, 140, 66, 0.4); }
+
+.cm-btn--ghost {
+  background: var(--dash-button-bg);
+  border: 1.5px solid var(--dash-button-border);
+  color: var(--dash-text-secondary);
+}
+.cm-btn--ghost:hover { background: var(--dash-button-hover-bg); color: var(--dash-text-primary); }
+
+.cm-btn--danger {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #fff;
+}
+.cm-btn--danger:hover { transform: translateY(-1px); }
+
+/* ================================================================
+   No client selected state
+   ================================================================ */
+
+.cm-no-client {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 0.75rem;
+  color: var(--dash-text-muted);
+  text-align: center;
+  padding: 2rem;
+}
+.cm-no-client-icon { font-size: 3rem; opacity: 0.35; }
+.cm-no-client h3 { font-size: 1rem; font-weight: 600; color: var(--dash-text-secondary); margin: 0; }
+.cm-no-client p { font-size: 0.85rem; max-width: 300px; line-height: 1.55; margin: 0; }
+
+/* ================================================================
+   Contracts Section
+   ================================================================ */
+
+.cm-contracts-section {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.cm-contracts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--dash-card-border);
+  background: var(--dash-card-bg);
+  flex-shrink: 0;
+}
+
+.cm-contracts-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.cm-contracts-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--dash-text-primary);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cm-accent { color: var(--dash-accent); }
+
+.cm-client-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
+  column-gap: 0.65rem;
+  font-size: 0.78rem;
+}
+
+.cm-contracts-id {
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--dash-accent);
+}
+
+.cm-meta-divider {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--dash-text-muted);
+  opacity: 0.6;
+}
+
+.cm-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--dash-text-secondary);
+}
+
+.cm-meta-label {
+  color: var(--dash-text-muted);
+  font-weight: 500;
+}
+
+.cm-meta-val {
+  color: var(--dash-text-primary);
+  font-weight: 500;
+}
+
+/* ── Table ── */
+.ct-wrapper {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ct-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem;
+  color: var(--dash-text-muted);
+  font-size: 0.85rem;
+}
+
+.ct-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem 1rem;
+  color: var(--dash-text-muted);
+  font-size: 0.85rem;
+}
+.ct-empty-icon { font-size: 2.5rem; opacity: 0.35; }
+
+.ct-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+.contracts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.815rem;
+  font-family: var(--font-family);
+}
+
+.contracts-table thead tr {
+  background: var(--dash-kpi-bg);
+  border-bottom: 2px solid var(--dash-card-border);
+}
+
+.contracts-table th {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dash-text-muted);
+  white-space: nowrap;
+}
+
+.ct-row {
+  border-bottom: 1px solid var(--dash-card-border);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.ct-row:hover { background: var(--dash-accent-soft); }
+.ct-row--annule { opacity: 0.55; cursor: default; }
+.ct-row--annule:hover { background: transparent; }
+
+.contracts-table td {
+  padding: 0.7rem 0.9rem;
+  color: var(--dash-text-primary);
+  vertical-align: middle;
+}
+
+.ct-code {
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--dash-accent);
+}
+
+.ct-resource {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dash-text-secondary);
+}
+
+.ct-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1.5px solid var(--dash-button-border);
+  background: var(--dash-button-bg);
+  color: var(--dash-text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.ct-action-btn:hover { border-color: #ef4444; color: #ef4444; background: rgba(239,68,68,0.1); }
+
+/* ── Status badges ── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge--pending { background: rgba(255,102,0,0.14); color: #ff8533; border: 1px solid rgba(255,102,0,0.25); }
+.badge--active  { background: rgba(76,175,80,0.14);  color: #4caf50; border: 1px solid rgba(76,175,80,0.25); }
+.badge--annule  { background: rgba(231,76,60,0.12);  color: #e74c3c; border: 1px solid rgba(231,76,60,0.25); }
+
+/* ── Overlay/Dialog ── */
+.cm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fade-in 0.15s ease both;
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.cm-dialog {
+  background: var(--dash-card-bg);
+  border: 1px solid var(--dash-card-border);
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  animation: dialog-pop 0.25s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes dialog-pop {
+  from { opacity: 0; transform: scale(0.88) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.cm-dialog-msg {
+  font-size: 0.925rem;
+  color: var(--dash-text-primary);
+  line-height: 1.55;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+.cm-dialog-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+/* ── Spinner ── */
+.cm-spinner {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid var(--dash-card-border);
+  border-top-color: var(--dash-accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ================================================================
+   Responsive
+   ================================================================ */
+
+@media (max-width: 1024px) {
+  .cm-root { flex-direction: column; overflow-y: auto; }
+  .cm-left  { width: 100%; min-width: unset; border-right: none; border-bottom: 1px solid var(--dash-card-border); max-height: 50vh; }
+  .cm-right { min-height: 50vh; }
+}
+
+@media (max-width: 768px) {
+  .cm-left { max-height: 45vh; }
+  .cm-contracts-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  .contracts-table { font-size: 0.75rem; }
+}

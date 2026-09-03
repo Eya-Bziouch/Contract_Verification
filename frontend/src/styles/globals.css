@@ -22,14 +22,28 @@ body,
   height: 100%;
 }
 
+#modal-root {
+  position: relative;
+  z-index: 999999;
+}
+
 body {
   background: #050505;
-
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-normal);
   color: var(--color-text-dark);
   line-height: 1.5;
-  overflow: hidden;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+/* ── Theme overrides: body baseline stays dark (login page is always dark) ── */
+/* Light-mode background & color are scoped to .dashboard-root only — see      */
+/* AdminDashboard.css which uses var(--dash-bg) / var(--dash-text-primary).    */
+/* This means toggling light mode in the dashboard NEVER affects the login page. */
+
+[data-theme="dark"] body {
+  background: #050505;
+  color: #ffffff;
 }
 
 /* Blurred black / dark-grey background */
@@ -68,6 +82,7 @@ body::before {
   filter: blur(40px);
   pointer-events: none;
   z-index: -2;
+  transition: opacity var(--transition-base);
 }
 
 body::after {
@@ -79,6 +94,15 @@ body::after {
   background: rgba(255, 255, 255, 0.015);
   pointer-events: none;
   z-index: -1;
+  transition: opacity var(--transition-base);
+}
+
+[data-theme="light"] body::before {
+  opacity: 0;
+}
+
+[data-theme="light"] body::after {
+  opacity: 0;
 }
 
 /* Typography */

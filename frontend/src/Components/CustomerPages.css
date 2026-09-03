@@ -1,0 +1,488 @@
+/* ================================================================
+   Customer Portal Styles
+   ================================================================ */
+
+.customer-main {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1.5rem 2rem;
+  background: var(--dash-bg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--dash-button-border) transparent;
+}
+
+.customer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* ── Welcome Banner ── */
+.customer-welcome-banner {
+  background: linear-gradient(135deg, rgba(255, 140, 66, 0.12), rgba(255, 107, 53, 0.05));
+  border: 1px solid rgba(255, 140, 66, 0.25);
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+}
+
+.welcome-text h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--dash-text-primary);
+  margin: 0 0 0.4rem;
+}
+
+.welcome-highlight {
+  color: var(--dash-accent);
+}
+
+.welcome-text p {
+  font-size: 0.875rem;
+  color: var(--dash-text-muted);
+  margin: 0;
+}
+
+.welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  background: rgba(76, 175, 80, 0.15);
+  border: 1px solid rgba(76, 175, 80, 0.3);
+  color: #4caf50;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4caf50;
+}
+
+/* ── KPI Grid ── */
+.customer-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.customer-kpi-card {
+  background: var(--dash-card-bg);
+  border: 1px solid var(--dash-card-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--dash-card-shadow);
+}
+
+.customer-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--dash-card-hover-border);
+}
+
+.kpi-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--dash-accent-soft);
+  color: var(--dash-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.kpi-icon-contracts {
+  background: rgba(37, 99, 235, 0.12);
+  color: #60a5fa;
+}
+
+.kpi-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dash-text-muted);
+}
+
+.kpi-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--dash-text-primary);
+}
+
+.kpi-subtext {
+  font-size: 0.78rem;
+  color: var(--dash-text-muted);
+}
+
+.kpi-link-btn {
+  background: none;
+  border: none;
+  color: var(--dash-accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+/* ── Section Card ── */
+.customer-section-card {
+  background: var(--dash-card-bg);
+  border: 1px solid var(--dash-card-border);
+  border-radius: 16px;
+  box-shadow: var(--dash-card-shadow);
+  overflow: hidden;
+}
+
+.section-card-header {
+  padding: 1.25rem 1.75rem;
+  border-bottom: 1px solid var(--dash-card-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.section-card-header h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--dash-text-primary);
+  margin: 0;
+}
+
+.section-subtitle {
+  font-size: 0.8rem;
+  color: var(--dash-text-muted);
+  margin: 0.25rem 0 0;
+}
+
+/* ── Filter Tabs ── */
+.contract-filter-tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.filter-tab-btn {
+  background: var(--dash-button-bg);
+  border: 1px solid var(--dash-button-border);
+  color: var(--dash-text-secondary);
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filter-tab-btn:hover {
+  background: var(--dash-button-hover-bg);
+  color: var(--dash-text-primary);
+}
+
+.filter-tab-btn.active {
+  background: var(--dash-accent);
+  border-color: var(--dash-accent);
+  color: #ffffff;
+}
+
+/* ── Table Container ── */
+.contracts-table-container {
+  overflow-x: auto;
+}
+
+.ct-price-hint {
+  font-size: 0.7rem;
+  color: var(--dash-accent);
+  font-weight: 500;
+}
+
+/* ── Profile Card ── */
+.profile-card {
+  background: var(--dash-card-bg);
+  border: 1px solid var(--dash-card-border);
+  border-radius: 16px;
+  box-shadow: var(--dash-card-shadow);
+  overflow: hidden;
+}
+
+.profile-card-header {
+  padding: 1.75rem 2rem;
+  border-bottom: 1px solid var(--dash-card-border);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.profile-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--dash-accent-soft);
+  color: var(--dash-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.profile-header-info {
+  flex: 1;
+}
+
+.profile-header-info h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--dash-text-primary);
+  margin: 0 0 0.35rem;
+}
+
+.profile-id-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.profile-client-id {
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--dash-accent);
+}
+
+.profile-details-grid {
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.profile-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.profile-item-full {
+  grid-column: 1 / -1;
+}
+
+.profile-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dash-text-muted);
+}
+
+.profile-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--dash-text-primary);
+}
+
+.customer-loading,
+.customer-empty {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--dash-text-muted);
+  font-size: 0.875rem;
+}
+
+.empty-icon {
+  font-size: 2.5rem;
+  opacity: 0.3;
+}
+
+/* ── Reset Password Banner ── */
+.reset-password-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(217, 119, 6, 0.06));
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 14px;
+  color: #f59e0b;
+  animation: banner-slide 0.3s ease;
+}
+
+@keyframes banner-slide {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.banner-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.banner-text strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #fbbf24;
+  margin-bottom: 0.2rem;
+}
+
+.banner-text p {
+  font-size: 0.82rem;
+  color: var(--dash-text-secondary);
+  margin: 0;
+}
+
+/* ── Expandable Contract Row & Drawer ── */
+.customer-contract-row {
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.customer-contract-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.customer-contract-row.row-expanded {
+  background: rgba(255, 140, 66, 0.04);
+}
+
+.ct-expand-cell {
+  width: 40px;
+  text-align: center;
+}
+
+.ct-expand-icon {
+  display: inline-block;
+  font-size: 0.7rem;
+  color: var(--dash-text-muted);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s;
+}
+
+.ct-expand-icon.open {
+  transform: rotate(180deg);
+  color: var(--dash-accent);
+}
+
+.contract-detail-row {
+  background: rgba(0, 0, 0, 0.2) !important;
+}
+
+.contract-detail-row td {
+  padding: 0 !important;
+  border-top: none !important;
+}
+
+.contract-detail-drawer {
+  padding: 1.5rem 2rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--dash-card-border);
+  background: linear-gradient(180deg, rgba(255, 140, 66, 0.03) 0%, rgba(0, 0, 0, 0.25) 100%);
+  animation: drawer-fade 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes drawer-fade {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.drawer-title {
+  font-size: 0.95rem;
+  color: var(--dash-text-primary);
+}
+
+.drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+
+.drawer-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.drawer-item-full {
+  grid-column: 1 / -1;
+}
+
+.drawer-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dash-text-muted);
+}
+
+.drawer-val {
+  font-size: 0.88rem;
+  color: var(--dash-text-primary);
+}
+
+.drawer-sub {
+  font-size: 0.72rem;
+  color: var(--dash-text-muted);
+  text-transform: uppercase;
+}
+
+.text-accent {
+  color: var(--dash-accent);
+}
+
+/* ── Role badges in header ── */
+.role-client-badge {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80 !important;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.header-client-account {
+  border-color: rgba(34, 197, 94, 0.25);
+}
+
+.header-client-account:hover {
+  border-color: rgba(34, 197, 94, 0.45);
+}
+
+@media (max-width: 768px) {
+  .customer-main { padding: 1rem; }
+  .customer-welcome-banner { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .profile-card-header { flex-direction: column; align-items: flex-start; }
+  .drawer-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,473 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   ContractHistoryPanel.css
+   Dark glassmorphism audit-trail view — matches the existing panel aesthetic.
+───────────────────────────────────────────────────────────────────────────── */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* ── Layout ────────────────────────────────────────────────────────────────── */
+.history-page {
+  min-height: 100vh;
+  background: var(--bg, #0f0f13);
+  color: var(--text, #e2e8f0);
+  font-family: "Inter", sans-serif;
+  display: flex;
+}
+
+.history-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 40px 48px;
+  gap: 28px;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* ── Page header ────────────────────────────────────────────────────────────── */
+.history-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-header h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #a78bfa, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+}
+
+.history-header p {
+  font-size: 0.875rem;
+  color: var(--text-muted, #94a3b8);
+  margin: 0;
+}
+
+/* ── Filter bar ─────────────────────────────────────────────────────────────── */
+.history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.history-filter-select,
+.history-filter-input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text, #e2e8f0);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  min-width: 160px;
+}
+
+.history-filter-select:focus,
+.history-filter-input:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
+}
+
+.history-filter-input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+  cursor: pointer;
+}
+
+.history-filter-label {
+  font-size: 0.78rem;
+  color: var(--text-muted, #94a3b8);
+  font-weight: 500;
+}
+
+.history-filter-clear {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 0.82rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.history-filter-clear:hover {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+/* ── Summary pill ───────────────────────────────────────────────────────────── */
+.history-summary {
+  font-size: 0.8rem;
+  color: var(--text-muted, #94a3b8);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* ── Timeline list ──────────────────────────────────────────────────────────── */
+.history-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.history-timeline::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #818cf8 0%, rgba(129, 140, 248, 0.1) 100%);
+  border-radius: 2px;
+}
+
+/* ── Individual entry ───────────────────────────────────────────────────────── */
+.history-entry {
+  display: flex;
+  gap: 20px;
+  padding: 18px 0 18px 52px;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.15s;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.history-entry:last-child {
+  border-bottom: none;
+}
+
+.history-entry:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Timeline dot */
+.history-dot {
+  position: absolute;
+  left: 12px;
+  top: 22px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid var(--bg, #0f0f13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  z-index: 1;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(129, 140, 248, 0.35);
+}
+
+.history-dot--created         { background: #818cf8; }
+.history-dot--confirmed       { background: #22c55e; }
+.history-dot--cancelled       { background: #ef4444; }
+.history-dot--removed_from_cart { background: #f59e0b; }
+
+/* Entry body */
+.history-entry-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-entry-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.history-action-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+.action-badge--created {
+  color: #a5b4fc;
+  background: rgba(129, 140, 248, 0.12);
+  border-color: rgba(129, 140, 248, 0.3);
+}
+
+.action-badge--confirmed {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.action-badge--cancelled {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.action-badge--removed_from_cart {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.history-contract-id {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #c4b5fd;
+  font-family: "Courier New", monospace;
+}
+
+.history-timestamp {
+  font-size: 0.75rem;
+  color: var(--text-muted, #64748b);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.history-entry-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--text-muted, #94a3b8);
+}
+
+.history-meta-item {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.history-meta-label {
+  font-weight: 500;
+  color: var(--text-muted, #64748b);
+}
+
+.history-meta-value {
+  color: var(--text, #cbd5e1);
+}
+
+.history-status-chip {
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted, #94a3b8);
+}
+
+.history-price {
+  color: #86efac;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Per-contract inline timeline ──────────────────────────────────────────── */
+.history-inline-timeline {
+  margin-top: 10px;
+  padding: 12px 14px;
+  background: rgba(129, 140, 248, 0.06);
+  border: 1px solid rgba(129, 140, 248, 0.15);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-inline-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  color: var(--text-muted, #94a3b8);
+}
+
+.history-inline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.history-inline-row .history-action-badge {
+  font-size: 0.68rem;
+  padding: 2px 8px;
+}
+
+.history-inline-ts {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: #475569;
+}
+
+/* ── Empty state ─────────────────────────────────────────────────────────────── */
+.history-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  gap: 14px;
+  color: var(--text-muted, #64748b);
+}
+
+.history-empty-icon {
+  font-size: 3rem;
+  opacity: 0.5;
+}
+
+.history-empty p {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* ── Loading skeleton ────────────────────────────────────────────────────────── */
+.history-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.history-skeleton-row {
+  height: 72px;
+  border-radius: 10px;
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Card wrapper ────────────────────────────────────────────────────────────── */
+.history-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  flex: 1;
+}
+
+.history-card-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.history-card-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, rgba(129, 140, 248, 0.25), rgba(167, 139, 250, 0.25));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.history-card-title {
+  flex: 1;
+}
+
+.history-card-title h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text, #e2e8f0);
+  margin: 0 0 2px;
+}
+
+.history-card-title p {
+  font-size: 0.75rem;
+  color: var(--text-muted, #94a3b8);
+  margin: 0;
+}
+
+.history-card-body {
+  padding: 0 24px 24px;
+}
+
+/* ── Load more button ────────────────────────────────────────────────────────── */
+.history-load-more {
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+}
+
+.history-load-more-btn {
+  background: rgba(129, 140, 248, 0.12);
+  color: #a5b4fc;
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  border-radius: 10px;
+  padding: 10px 28px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.history-load-more-btn:hover:not(:disabled) {
+  background: rgba(129, 140, 248, 0.22);
+  border-color: rgba(129, 140, 248, 0.5);
+  transform: translateY(-1px);
+}
+
+.history-load-more-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────────── */
+@media (max-width: 720px) {
+  .history-main {
+    padding: 20px 16px 40px;
+  }
+
+  .history-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .history-filter-select,
+  .history-filter-input {
+    min-width: unset;
+  }
+
+  .history-entry-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .history-timestamp {
+    margin-left: 0;
+  }
+}

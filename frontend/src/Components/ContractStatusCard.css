@@ -1,0 +1,590 @@
+/* =========================================================
+   Contract Status Overview Card Styles (Compact & Balanced)
+   ========================================================= */
+
+.contract-status-card {
+  position: relative;
+  background: var(--dash-card-bg);
+  border: 1px solid var(--dash-card-border);
+  border-radius: var(--radius-xl);
+  padding: 1.25rem 1.5rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--dash-card-shadow);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.contract-status-card:hover {
+  border-color: var(--dash-card-hover-border);
+}
+
+/* ── Card Header ─────────────────────────────────────────── */
+.contract-status-card .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.contract-status-card .card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.contract-status-card .card-title-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-base);
+  background: var(--dash-accent-soft);
+  color: var(--dash-accent);
+  flex-shrink: 0;
+}
+
+.contract-status-card .card-title-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.contract-status-card .card-title-text h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--dash-text-primary);
+  margin: 0;
+  letter-spacing: -0.01em;
+  font-family: var(--font-family);
+}
+
+.contract-status-card .card-title-text p {
+  font-size: 0.78rem;
+  color: var(--dash-text-secondary);
+  margin: 0;
+  font-family: var(--font-family);
+}
+
+.card-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Status Ready / Live Badge */
+.status-ready-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.02em;
+  font-family: var(--font-family);
+  user-select: none;
+}
+
+.status-ready-badge.empty-badge {
+  background: var(--dash-button-bg);
+  border: 1px solid var(--dash-button-border);
+  color: var(--dash-text-muted);
+}
+
+.status-ready-badge.live-badge {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #22c55e;
+}
+
+.status-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Filter Active Pill */
+.filter-pill-active {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--dash-accent-soft);
+  border: 1px solid rgba(255, 140, 66, 0.4);
+  color: var(--dash-accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-pill-active:hover {
+  background: rgba(255, 140, 66, 0.25);
+}
+
+.filter-pill-close {
+  font-size: 0.65rem;
+  opacity: 0.75;
+  margin-left: 2px;
+}
+
+/* ── Card Chart Layout (Chart + Legend) ─────────────────── */
+.card-chart-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.15rem 0;
+}
+
+/* ── Donut Chart SVG & Center Metric ─────────────────────── */
+.donut-chart-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 200px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-chart-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.15));
+}
+
+.donut-segment {
+  cursor: pointer;
+  transition: transform 220ms ease, opacity 220ms ease, filter 220ms ease;
+  outline: none;
+  transform-origin: 105px 105px;
+}
+
+.donut-segment:focus-visible {
+  filter: drop-shadow(0 0 6px rgba(255, 140, 66, 0.8));
+}
+
+.donut-segment.segment-hovered {
+  opacity: 1 !important;
+  transform: scale(1.02);
+}
+
+.donut-segment.segment-dimmed {
+  opacity: 0.28 !important;
+}
+
+.donut-center-circle {
+  transition: fill var(--transition-base), stroke var(--transition-base);
+}
+
+/* Center Content Overlay */
+.donut-center-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: auto;
+  cursor: pointer;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  padding: 0.35rem;
+  user-select: none;
+  transition: transform var(--transition-fast);
+}
+
+.donut-center-content:hover {
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+.center-total-number {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--dash-text-primary);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-family: var(--font-family);
+}
+
+.center-total-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--dash-text-secondary);
+  margin-top: 0.2rem;
+  letter-spacing: 0.01em;
+  font-family: var(--font-family);
+}
+
+.center-sub-note {
+  font-size: 0.65rem;
+  color: var(--dash-text-muted);
+  margin-top: 0.1rem;
+  font-family: var(--font-family);
+}
+
+/* Center Active Stat (when hovering a segment) */
+.center-stat-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-bottom: 0.2rem;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.center-stat-count {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--dash-text-primary);
+  line-height: 1;
+  font-family: var(--font-family);
+}
+
+.center-stat-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--dash-text-primary);
+  margin-top: 0.15rem;
+  font-family: var(--font-family);
+}
+
+.center-stat-percent {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--dash-text-secondary);
+  margin-top: 0.05rem;
+  font-family: var(--font-family);
+}
+
+/* ── Interactive Tooltip ─────────────────────────────────── */
+.donut-tooltip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  z-index: 20;
+  min-width: 155px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.donut-tooltip .tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--dash-tooltip-border);
+}
+
+.tooltip-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.tooltip-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--dash-text-primary);
+}
+
+.donut-tooltip .tooltip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  margin: 0.15rem 0;
+}
+
+.donut-tooltip .tooltip-label {
+  color: var(--dash-text-secondary);
+}
+
+.donut-tooltip .tooltip-val {
+  font-weight: 700;
+  color: var(--dash-text-primary);
+}
+
+.donut-tooltip .tooltip-desc {
+  font-size: 0.68rem;
+  color: var(--dash-text-muted);
+  margin-top: 0.3rem;
+  line-height: 1.25;
+}
+
+/* ── Legend Section ──────────────────────────────────────── */
+.legend-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.legend-column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--dash-kpi-border);
+  margin-bottom: 0.1rem;
+}
+
+.legend-header-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--dash-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-family);
+}
+
+.legend-header-meta {
+  font-size: 0.72rem;
+  color: var(--dash-text-muted);
+  font-weight: 500;
+  font-family: var(--font-family);
+}
+
+.contract-legend-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Individual Legend Button Item */
+.legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.75rem;
+  background: var(--dash-kpi-bg);
+  border: 1px solid var(--dash-kpi-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+  outline: none;
+  font-family: var(--font-family);
+  width: 100%;
+}
+
+.legend-item:hover,
+.legend-item.legend-item-hovered {
+  background: var(--dash-button-hover-bg);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateX(2px);
+}
+
+[data-theme="light"] .legend-item:hover,
+[data-theme="light"] .legend-item.legend-item-hovered {
+  border-color: #cbd5e1;
+}
+
+.legend-item.legend-item-selected {
+  border-color: var(--dash-accent);
+  background: var(--dash-accent-soft);
+}
+
+.legend-item.legend-item-dimmed {
+  opacity: 0.45;
+}
+
+.legend-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.legend-item:hover .legend-swatch {
+  transform: scale(1.2);
+}
+
+.legend-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.legend-status-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--dash-text-primary);
+}
+
+.legend-status-desc {
+  font-size: 0.68rem;
+  color: var(--dash-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.legend-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.legend-count {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--dash-text-primary);
+  font-family: var(--font-family);
+}
+
+.legend-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  border: 1px solid;
+  font-family: var(--font-family);
+}
+
+/* ── Empty State Notice ──────────────────────────────────── */
+.empty-state-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--dash-button-bg);
+  border: 1px dashed var(--dash-button-border);
+  border-radius: var(--radius-md);
+  color: var(--dash-text-secondary);
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+.empty-notice-icon {
+  display: flex;
+  align-items: center;
+  color: var(--dash-accent);
+  flex-shrink: 0;
+}
+
+.empty-notice-text {
+  font-family: var(--font-family);
+  font-weight: 500;
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+.contract-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--dash-text-muted);
+  border-top: 1px solid var(--dash-kpi-border);
+  padding-top: 0.45rem;
+  margin-top: 0.15rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.footer-meta-text {
+  font-family: var(--font-family);
+}
+
+/* ── Bottom Card Accent Bar ──────────────────────────────── */
+.contract-card-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #FF6600 0%,
+    #4CAF50 33%,
+    #808080 66%,
+    #E74C3C 100%
+  );
+  opacity: 0.65;
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+/* ── Loading and Error States ────────────────────────────── */
+.card-loading-state,
+.card-error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  gap: 0.75rem;
+}
+
+.loading-text {
+  font-size: 0.8rem;
+  color: var(--dash-text-muted);
+}
+
+/* =========================================================
+   Responsive Design
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .contract-status-card {
+    padding: 1rem;
+  }
+
+  .card-chart-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .donut-chart-wrapper {
+    max-width: 180px;
+  }
+
+  .center-total-number {
+    font-size: 1.5rem;
+  }
+
+  .center-stat-count {
+    font-size: 1.4rem;
+  }
+
+  .contract-legend-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .legend-item {
+    padding: 0.4rem 0.65rem;
+  }
+
+  .legend-status-desc {
+    display: none;
+  }
+}

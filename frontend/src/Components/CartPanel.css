@@ -1,0 +1,445 @@
+/* ================================================================
+   Cart Panel — Slide-over & Centered Modal Dialogs
+   ================================================================ */
+
+.cart-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 9990;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: cartFadeIn 0.2s ease both;
+}
+
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 420px;
+  max-width: 95vw;
+  background: var(--dash-card-bg, #141414);
+  border-left: 1px solid var(--dash-card-border, rgba(255, 255, 255, 0.1));
+  z-index: 9991;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 45px rgba(0, 0, 0, 0.6);
+  animation: cartSlideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cartSlideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes cartFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Header ── */
+.cart-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--dash-card-border, rgba(255, 255, 255, 0.08));
+  flex-shrink: 0;
+}
+
+.cart-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cart-panel-title h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--dash-text-primary, #ffffff);
+  margin: 0;
+}
+
+.cart-panel-icon { font-size: 1.2rem; }
+
+.cart-count-badge {
+  background: var(--dash-accent, #ff8c42);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.15rem 0.5rem;
+  min-width: 20px;
+  text-align: center;
+}
+
+.cart-close-btn {
+  background: none;
+  border: none;
+  color: var(--dash-text-muted, #94a3b8);
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s, background 0.15s;
+}
+.cart-close-btn:hover {
+  color: var(--dash-text-primary, #ffffff);
+  background: var(--dash-button-hover-bg, rgba(255, 255, 255, 0.08));
+}
+
+/* ── Body ── */
+.cart-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.2rem 1.25rem;
+}
+
+/* ── Empty state ── */
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  height: 100%;
+  color: var(--dash-text-muted, #94a3b8);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+.cart-empty-icon { font-size: 3rem; opacity: 0.35; }
+
+/* ── List ── */
+.cart-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.cart-item {
+  background: var(--dash-kpi-bg, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--dash-card-border, rgba(255, 255, 255, 0.08));
+  border-radius: 14px;
+  padding: 1.1rem;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.cart-item:hover {
+  border-color: var(--dash-card-hover-border, rgba(255, 140, 66, 0.35));
+}
+
+.cart-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.cart-item-code {
+  font-family: 'Courier New', monospace;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--dash-accent, #ff8c42);
+}
+
+.cart-status-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 102, 0, 0.14);
+  color: #ff8533;
+  border: 1px solid rgba(255, 102, 0, 0.25);
+}
+
+.cart-item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.cart-item-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.cart-item-label {
+  color: var(--dash-text-muted, #94a3b8);
+  min-width: 54px;
+  flex-shrink: 0;
+}
+.cart-item-val {
+  color: var(--dash-text-primary, #ffffff);
+  font-weight: 500;
+}
+.cart-item-val small { color: var(--dash-text-muted, #94a3b8); font-weight: 400; }
+.cart-item-price { color: var(--dash-accent, #ff8c42); font-weight: 600; }
+
+.cart-item-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* ── Panel Item Buttons ── */
+.cart-btn {
+  flex: 1;
+  padding: 0.55rem 0.75rem;
+  border: none;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+.cart-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.cart-btn--confirm {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(22, 163, 74, 0.25);
+}
+.cart-btn--confirm:hover:not(:disabled) {
+  background: linear-gradient(135deg, #15803d, #166534);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+}
+
+.cart-btn--remove {
+  background: var(--dash-button-bg, rgba(255, 255, 255, 0.05));
+  color: var(--dash-text-secondary, rgba(255, 255, 255, 0.65));
+  border: 1px solid var(--dash-button-border, rgba(255, 255, 255, 0.08));
+}
+.cart-btn--remove:hover:not(:disabled) {
+  background: rgba(220, 38, 38, 0.15);
+  color: #f87171;
+  border-color: rgba(220, 38, 38, 0.35);
+  transform: translateY(-1px);
+}
+
+/* ================================================================
+   Centered Confirmation Modal with Blurred Full-screen Backdrop
+   ================================================================ */
+
+.cart-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  animation: cartOverlayFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cartOverlayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.cart-dialog {
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  padding: 2.25rem 2rem;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 1px rgba(255, 255, 255, 0.15) inset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  font-family: inherit;
+  animation: cartDialogPop 0.25s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+  box-sizing: border-box;
+}
+
+@keyframes cartDialogPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Glowing top icon */
+.cart-dialog-icon-wrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+  flex-shrink: 0;
+}
+
+.cart-dialog-icon-wrapper--confirm {
+  background: rgba(34, 197, 94, 0.15);
+  border: 1.5px solid rgba(34, 197, 94, 0.4);
+  color: #4ade80;
+  box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
+}
+
+.cart-dialog-icon-wrapper--remove {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1.5px solid rgba(239, 68, 68, 0.4);
+  color: #f87171;
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.3);
+}
+
+/* Dialog Title */
+.cart-dialog-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+/* Contract code badge inside dialog */
+.cart-dialog-code-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.cart-dialog-code-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.cart-dialog-code-val {
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ff8c42;
+}
+
+/* Dialog message */
+.cart-dialog-msg {
+  font-size: 0.925rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.55;
+  margin: 0 0 1.75rem;
+}
+
+/* Action button group */
+.cart-dialog-actions {
+  display: flex;
+  gap: 0.85rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.cart-dialog-btn {
+  flex: 1;
+  padding: 0.7rem 1.25rem;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: none;
+  min-height: 44px;
+}
+
+.cart-dialog-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cart-dialog-btn--cancel {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cart-dialog-btn--cancel:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.cart-dialog-btn--confirm {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(22, 163, 74, 0.35);
+}
+
+.cart-dialog-btn--confirm:hover:not(:disabled) {
+  background: linear-gradient(135deg, #15803d, #166534);
+  box-shadow: 0 6px 22px rgba(22, 163, 74, 0.5);
+  transform: translateY(-1px);
+}
+
+.cart-dialog-btn--danger {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(220, 38, 38, 0.35);
+}
+
+.cart-dialog-btn--danger:hover:not(:disabled) {
+  background: linear-gradient(135deg, #b91c1c, #991b1b);
+  box-shadow: 0 6px 22px rgba(220, 38, 38, 0.5);
+  transform: translateY(-1px);
+}
+
+/* Spinner inside button */
+.cart-dialog-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: cartSpin 0.7s linear infinite;
+}
+
+@keyframes cartSpin {
+  to { transform: rotate(360deg); }
+}

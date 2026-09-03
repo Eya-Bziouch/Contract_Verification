@@ -1,0 +1,627 @@
+@import '../styles/variables.css';
+
+/* ================================================================
+   Client Edit Modal — Backdrop & Card
+   ================================================================ */
+
+.cem-overlay {
+  position: fixed;
+  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  animation: cemFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cemFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.cem-card {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 1px rgba(255, 255, 255, 0.15) inset;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  font-family: var(--font-family);
+  animation: cemSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  overflow: hidden;
+}
+
+@keyframes cemSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ================================================================
+   Header
+   ================================================================ */
+
+.cem-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  flex-shrink: 0;
+}
+
+.cem-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.cem-header-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 107, 53, 0.14);
+  border: 1px solid rgba(255, 107, 53, 0.3);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cem-header-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cem-header-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cem-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cem-subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cem-badge-id {
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: rgba(255, 107, 53, 0.12);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 107, 53, 0.25);
+}
+
+.cem-btn-close {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.6);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.cem-btn-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* ================================================================
+   Banners
+   ================================================================ */
+
+.cem-banner-wrap {
+  padding: 0.75rem 1.5rem 0;
+  flex-shrink: 0;
+}
+
+.cem-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  animation: cemFadeIn 0.2s ease;
+}
+
+.cem-banner--changes {
+  background: rgba(255, 165, 0, 0.12);
+  border: 1px solid rgba(255, 165, 0, 0.3);
+  color: #ffb74d;
+}
+
+.cem-banner--error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+
+.cem-banner-icon {
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+/* ================================================================
+   Body / Form Content
+   ================================================================ */
+
+.cem-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.cem-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.cem-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+/* ── ID Field (Readonly) ── */
+.cem-readonly-field {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cem-readonly-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cem-readonly-val-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cem-readonly-val {
+  font-family: 'Courier New', monospace;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.cem-btn-copy {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.cem-btn-copy:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* ── Type Selector Pills ── */
+.cem-type-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cem-type-pills {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.cem-type-pill {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  user-select: none;
+}
+
+.cem-type-pill:hover {
+  border-color: rgba(255, 107, 53, 0.4);
+  color: #ffffff;
+}
+
+.cem-type-pill.active {
+  border-color: var(--color-primary);
+  background: rgba(255, 107, 53, 0.14);
+  color: var(--color-primary);
+  box-shadow: 0 0 12px rgba(255, 107, 53, 0.15);
+}
+
+.cem-type-pill input[type="radio"] {
+  display: none;
+}
+
+/* ── Form Fields ── */
+.cem-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cem-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.cem-req {
+  color: var(--color-primary);
+  margin-left: 0.2rem;
+}
+
+.cem-changed-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #ffb74d;
+  background: rgba(255, 165, 0, 0.15);
+  border: 1px solid rgba(255, 165, 0, 0.3);
+  padding: 0.08rem 0.4rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.cem-input,
+.cem-textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  background: #0d0d0d;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: var(--font-family);
+  font-size: 0.84rem;
+  box-sizing: border-box;
+  transition: all 0.18s ease;
+  outline: none;
+}
+
+.cem-input:focus,
+.cem-textarea:focus {
+  border-color: var(--color-primary);
+  background: #111111;
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.18);
+}
+
+.cem-input::placeholder,
+.cem-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.cem-input.is-changed,
+.cem-textarea.is-changed {
+  border-color: #ffa500;
+  background: rgba(255, 165, 0, 0.04);
+  box-shadow: 0 0 0 2px rgba(255, 165, 0, 0.15);
+}
+
+.cem-input.has-error,
+.cem-textarea.has-error {
+  border-color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.04) !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.15) !important;
+}
+
+.cem-error {
+  font-size: 0.72rem;
+  color: #f87171;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.1rem;
+}
+
+.cem-textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* ── Inline ID Type Switcher (CIN / Passeport) ── */
+.cem-inline-radio {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.cem-radio-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.cem-radio-chip.active {
+  border-color: var(--color-primary);
+  background: rgba(255, 107, 53, 0.12);
+  color: var(--color-primary);
+}
+
+.cem-radio-chip input[type="radio"] {
+  display: none;
+}
+
+/* ── Grid Rows ── */
+.cem-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+/* ================================================================
+   Footer Actions
+   ================================================================ */
+
+.cem-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  flex-shrink: 0;
+  gap: 0.75rem;
+}
+
+.cem-footer-status {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cem-footer-status.modified {
+  color: #ffb74d;
+  font-weight: 600;
+}
+
+.cem-footer-status.saved {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.cem-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cem-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 8px;
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  border: none;
+  outline: none;
+}
+
+.cem-btn--cancel {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.cem-btn--cancel:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.cem-btn--apply {
+  background: rgba(255, 107, 53, 0.15);
+  border: 1px solid rgba(255, 107, 53, 0.4);
+  color: var(--color-primary);
+}
+
+.cem-btn--apply:hover:not(:disabled) {
+  background: rgba(255, 107, 53, 0.25);
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.cem-btn--confirm {
+  background: linear-gradient(135deg, var(--color-primary), #ff8c42);
+  color: #ffffff;
+  box-shadow: 0 3px 12px rgba(255, 107, 53, 0.35);
+}
+
+.cem-btn--confirm:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e55a26, #ff7a29);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(255, 107, 53, 0.5);
+}
+
+.cem-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.cem-btn-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: cemSpin 0.7s linear infinite;
+}
+
+@keyframes cemSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ================================================================
+   Discard Confirmation Dialog
+   ================================================================ */
+
+.cem-confirm-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: cemFadeIn 0.15s ease;
+}
+
+.cem-confirm-box {
+  background: #1c1c1c;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 1.5rem;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+  text-align: center;
+  animation: cemSlideIn 0.18s ease;
+}
+
+.cem-confirm-icon {
+  font-size: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.cem-confirm-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.4rem;
+}
+
+.cem-confirm-text {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.5;
+  margin: 0 0 1.25rem;
+}
+
+.cem-confirm-actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+/* ================================================================
+   Responsive
+   ================================================================ */
+
+@media (max-width: 600px) {
+  .cem-card {
+    max-height: 95vh;
+    border-radius: 12px;
+  }
+  .cem-row {
+    grid-template-columns: 1fr;
+  }
+  .cem-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .cem-footer-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .cem-btn {
+    width: 100%;
+  }
+}

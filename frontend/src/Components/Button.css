@@ -49,7 +49,7 @@
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #2a2a2a;
+  background-color: var(--color-primary-hover);
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
 }

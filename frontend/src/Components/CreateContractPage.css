@@ -1,0 +1,336 @@
+@import '../styles/variables.css';
+
+/* ================================================================
+   Create Contract Page
+   ================================================================ */
+
+.ccrp-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 2rem 1.5rem;
+}
+
+.ccrp-card {
+  width: 100%;
+  max-width: 700px;
+  background: var(--dash-card-bg);
+  border: 1px solid var(--dash-card-border);
+  border-radius: 18px;
+  box-shadow: var(--dash-card-shadow);
+  overflow: hidden;
+}
+
+.ccrp-card-header {
+  padding: 1.5rem 2rem 1.1rem;
+  border-bottom: 1px solid var(--dash-card-border);
+}
+
+.ccrp-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--dash-text-primary);
+  margin: 0 0 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ccrp-title-icon { font-size: 1.3rem; }
+
+.ccrp-subtitle {
+  font-size: 0.85rem;
+  color: var(--dash-text-muted);
+  margin: 0;
+}
+.ccrp-client-id {
+  font-family: 'Courier New', monospace;
+  color: var(--dash-accent);
+  font-size: 0.8rem;
+}
+
+.ccrp-card-body {
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── Field ── */
+.ccrp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ccrp-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--dash-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.ccrp-req  { color: #ef4444; }
+.ccrp-hint { font-weight: 400; color: var(--dash-text-muted); font-size: 0.72rem; }
+.ccrp-error { font-size: 0.73rem; color: #ef4444; font-weight: 500; }
+.has-error .ccrp-input,
+.has-error .ccrp-textarea { border-color: #ef4444; }
+
+/* ── ID field ── */
+.ccrp-id-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ccrp-copy-btn {
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--dash-card-border);
+  background: var(--dash-button-bg);
+  color: var(--dash-text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.ccrp-copy-btn:hover { border-color: var(--dash-accent); color: var(--dash-accent); }
+
+/* ── Input / Textarea ── */
+.ccrp-input, .ccrp-textarea {
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--dash-card-border);
+  background: var(--dash-kpi-bg);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  color: var(--dash-text-primary);
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+  box-sizing: border-box;
+}
+.ccrp-input:focus, .ccrp-textarea:focus { border-color: var(--dash-accent); }
+.ccrp-input--readonly { color: var(--dash-text-muted); cursor: not-allowed; background: var(--dash-button-bg); }
+.ccrp-input::placeholder, .ccrp-textarea::placeholder { color: var(--dash-text-muted); }
+.ccrp-textarea { resize: vertical; min-height: 65px; }
+
+/* ── Offer type toggle ── */
+.ccrp-offer-toggle {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.ccrp-toggle-btn {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  border: 2px solid var(--dash-card-border);
+  background: var(--dash-kpi-bg);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--dash-text-secondary);
+  cursor: pointer;
+  transition: all 0.18s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.ccrp-toggle-btn:hover { border-color: var(--dash-accent-hover); color: var(--dash-text-primary); }
+.ccrp-toggle-btn.active {
+  border-color: var(--dash-accent);
+  background: var(--dash-accent-soft);
+  color: var(--dash-accent);
+  box-shadow: 0 0 0 3px rgba(255,140,66,0.15);
+}
+
+/* ── Offers grid ── */
+.ccrp-offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+  animation: slide-down 0.18s ease both;
+}
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ccrp-offer-card {
+  padding: 1rem;
+  border-radius: 12px;
+  border: 2px solid var(--dash-card-border);
+  background: var(--dash-kpi-bg);
+  cursor: pointer;
+  transition: all 0.15s;
+  outline: none;
+}
+.ccrp-offer-card:hover { border-color: var(--dash-card-hover-border); }
+.ccrp-offer-card.selected {
+  border-color: var(--dash-accent);
+  background: var(--dash-accent-soft);
+  box-shadow: 0 0 0 3px rgba(255,140,66,0.18);
+}
+
+.ccrp-offer-name  { font-size: 0.875rem; font-weight: 700; color: var(--dash-text-primary); margin-bottom: 0.3rem; }
+.ccrp-offer-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dash-accent);
+  margin-bottom: 0.35rem;
+}
+.ccrp-offer-price span { font-size: 0.72rem; font-weight: 500; color: var(--dash-text-muted); }
+.ccrp-offer-desc  { font-size: 0.74rem; color: var(--dash-text-muted); line-height: 1.45; }
+
+.ccrp-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 0;
+  color: var(--dash-text-muted);
+  font-size: 0.83rem;
+}
+
+.ccrp-no-offers {
+  font-size: 0.83rem;
+  color: var(--dash-text-muted);
+  margin: 0;
+  padding: 0.5rem 0;
+}
+
+/* ── Status ── */
+.ccrp-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  background: rgba(255,102,0,0.1);
+  border: 1.5px solid rgba(255,102,0,0.25);
+  color: #ff8533;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.ccrp-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff8533;
+  animation: pulse 1.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.75); }
+}
+
+.ccrp-status-note {
+  font-size: 0.75rem;
+  color: var(--dash-text-muted);
+  margin: 0.4rem 0 0;
+}
+
+/* ── Actions ── */
+.ccrp-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--dash-card-border);
+}
+
+/* ── Buttons ── */
+.ccrp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 9px;
+  border: none;
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.ccrp-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.ccrp-btn--primary {
+  background: linear-gradient(135deg, var(--dash-accent), var(--dash-accent-hover));
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(255,140,66,0.3);
+}
+.ccrp-btn--primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(255,140,66,0.4); }
+
+.ccrp-btn--ghost {
+  background: var(--dash-button-bg);
+  border: 1.5px solid var(--dash-button-border);
+  color: var(--dash-text-secondary);
+}
+.ccrp-btn--ghost:hover { background: var(--dash-button-hover-bg); }
+
+.ccrp-btn--danger {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #fff;
+}
+
+/* ── Spinner ── */
+.ccrp-spinner {
+  width: 18px; height: 18px;
+  border: 2px solid var(--dash-card-border);
+  border-top-color: var(--dash-accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Overlay / Dialog ── */
+.ccrp-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fade-in 0.15s ease both;
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.ccrp-dialog {
+  background: var(--dash-card-bg);
+  border: 1px solid var(--dash-card-border);
+  border-radius: 18px;
+  padding: 2.25rem 2rem;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  text-align: center;
+  animation: dialog-pop 0.25s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes dialog-pop {
+  from { opacity: 0; transform: scale(0.88) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.ccrp-dialog-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+.ccrp-dialog h3 { font-size: 1.05rem; font-weight: 700; color: var(--dash-text-primary); margin: 0 0 0.5rem; }
+.ccrp-dialog p  { font-size: 0.85rem; color: var(--dash-text-muted); margin: 0 0 1.5rem; }
+
+.ccrp-dialog-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .ccrp-main { padding: 1rem; }
+  .ccrp-card-header, .ccrp-card-body { padding: 1rem; }
+  .ccrp-offer-toggle { flex-direction: column; }
+  .ccrp-offers-grid { grid-template-columns: 1fr 1fr; }
+}
